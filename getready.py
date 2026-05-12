@@ -672,7 +672,3 @@ def process_text(payload: EntradaTexto):
     return process_text_input(payload.text)
 
 
-@router.post("/process-url", response_model=ResultadoProcesamiento)
-def process_url(payload: EntradaURL):
-    return process_url_input(str(payload.url))
-
