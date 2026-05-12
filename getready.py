@@ -676,17 +676,3 @@ def process_text(payload: EntradaTexto):
 def process_url(payload: EntradaURL):
     return process_url_input(str(payload.url))
 
-
-@router.post("/validar-traduccion", response_model=ResultadoValidacionTraduccion)
-async def validar_traduccion(
-    target_lang: str = Form(...),
-    file: UploadFile | None = File(None),
-    text: str | None = Form(None),
-    url: str | None = Form(None),
-):
-    return await validar_entrada_traduccion(
-        target_lang=target_lang,
-        file=file,
-        text=text,
-        url=url,
-    )
